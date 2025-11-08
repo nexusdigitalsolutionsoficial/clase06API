@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { formatCurrency } from '../utiles/Funciones';
+import CardProducts from '../components/CardProducts';
 
 
 const API="https://dummyjson.com/products/category/mens-watches";
@@ -16,8 +16,8 @@ const Relojes = () => {
             }
             const data = await response.json();
             setDatos(data.products);
-            console.log (data)
-            console.log("mostrar los datos del API")
+            //console.log (data)
+            //console.log("mostrar los datos del API")
             setLoading(false);
         } catch (err) {
             setError(err.message);
@@ -57,28 +57,7 @@ const Relojes = () => {
 
         {datos.map((item)=>(
 
-        <div className='col-6 col-sm-6 col-md-4 col-lg-3  mb-4'>
-            <div className='card h-100'>
-              <div className='card-header'>
-                <img src={item.thumbnail} className='img-fluid' alt={item.title} />
-              </div>
-              <div className='card-body text-center'>
-                <p className='fs-5'>{item.title}</p>
-                <p className='fw-bold text-mute'>Marca: {item.brand}</p>
-                <p className='text-danger fw-bold'>Precio: {formatCurrency(item.price)}</p>
-              </div>
-              <div className='card-footer text-center'>
-                <button className='btn btn-outline-info btn-sm me-3'>
-                  modal
-
-                </button>
-
-                <button className='btn btn-outline-warning btn-sm '>
-                  Detalle
-                </button>
-              </div>
-            </div>
-        </div>
+        <CardProducts key={item.id} item={item}/>
 
       ))}
       </div>
